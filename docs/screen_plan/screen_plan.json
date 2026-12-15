@@ -1,0 +1,308 @@
+{
+  "project_id": "P21",
+  "supported_platforms": [
+    "PC 웹 브라우저"
+  ],
+  "screens": [
+    {
+      "screen_id": "SCR-001",
+      "name": "행사 목록",
+      "related_features": [
+        "FEAT-002"
+      ],
+      "elements": [
+        {
+          "type": "text",
+          "label": "행사 목록 제목",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "button",
+          "label": "행사 등록",
+          "state": null,
+          "action": "행사 등록 화면(SCR-003)으로 이동",
+          "condition": null
+        },
+        {
+          "type": "list_item",
+          "label": "행사 카드: 행사 이름, 날짜, 장소, 정원, 참가 확정 인원, 대기 인원",
+          "state": "default",
+          "action": "행사를 선택하면 참가 현황 화면(SCR-002)으로 이동",
+          "condition": "등록된 예정 행사가 있을 때 표시하며 날짜가 가까운 행사부터 정렬하고 지난 날짜의 행사는 표시하지 않음"
+        },
+        {
+          "type": "text",
+          "label": "예정된 행사가 없습니다",
+          "state": "empty",
+          "action": null,
+          "condition": "등록된 행사가 없을 때만 표시"
+        }
+      ],
+      "states": [
+        "default",
+        "empty"
+      ],
+      "next_screens": [
+        "SCR-002",
+        "SCR-003"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/huOnrgF3KI7szQho0NLKUY?node-id=1-2",
+        "node_id": "1:2"
+      }
+    },
+    {
+      "screen_id": "SCR-002",
+      "name": "참가 현황",
+      "related_features": [
+        "FEAT-002",
+        "FEAT-003",
+        "FEAT-004"
+      ],
+      "elements": [
+        {
+          "type": "button",
+          "label": "목록으로 돌아가기",
+          "state": null,
+          "action": "행사 목록 화면(SCR-001)으로 이동",
+          "condition": null
+        },
+        {
+          "type": "text",
+          "label": "행사 정보: 행사 이름, 날짜, 장소, 정원, 설명",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "text",
+          "label": "남은 자리 수",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "list",
+          "label": "참가 확정자 명단 (신청 순서대로)",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "list",
+          "label": "대기자 명단과 대기 순번 (신청 순서대로)",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "button",
+          "label": "취소 (각 신청자 이름 옆)",
+          "state": "default",
+          "action": "해당 신청의 취소 비밀번호 입력란을 표시",
+          "condition": "참가 확정자와 대기자 명단의 각 신청 항목마다 표시"
+        },
+        {
+          "type": "text_input",
+          "label": "이름",
+          "state": null,
+          "action": null,
+          "condition": "필수 입력, 20자 이하, 앞뒤 공백을 뺀 뒤 한 글자 이상"
+        },
+        {
+          "type": "password_input",
+          "label": "취소 비밀번호 (숫자 4자리)",
+          "state": null,
+          "action": null,
+          "condition": "필수 입력, 숫자 4자리"
+        },
+        {
+          "type": "button",
+          "label": "신청",
+          "state": null,
+          "action": "이름과 취소 비밀번호로 참가 신청. 자리가 있으면 참가 확정, 없으면 대기로 등록",
+          "condition": "주요 행동 버튼으로 강조 표시"
+        },
+        {
+          "type": "password_input",
+          "label": "취소 비밀번호 입력 (숫자 4자리)",
+          "state": "cancel_password_input",
+          "action": null,
+          "condition": "명단에서 취소 버튼을 눌렀을 때 표시"
+        },
+        {
+          "type": "button",
+          "label": "취소 확인",
+          "state": "cancel_password_input",
+          "action": "입력한 비밀번호가 맞으면 신청을 명단에서 삭제하고, 참가 확정자가 취소한 경우 대기 1번을 참가 확정으로 변경하며 남은 대기 순번을 앞당김. 대기자가 취소한 경우 뒤의 대기 순번만 앞당김",
+          "condition": "취소 비밀번호 입력란이 표시된 동안 표시"
+        },
+        {
+          "type": "message",
+          "label": "입력 오류 안내",
+          "state": "input_error",
+          "action": null,
+          "condition": "이름 또는 취소 비밀번호가 입력 규칙에 맞지 않을 때 해당 입력 칸 근처에 표시"
+        },
+        {
+          "type": "message",
+          "label": "이미 신청한 이름입니다",
+          "state": "duplicate_name_error",
+          "action": null,
+          "condition": "같은 행사에 같은 이름(앞뒤 공백 제외)으로 다시 신청했을 때 표시. 신청은 저장되지 않음"
+        },
+        {
+          "type": "text",
+          "label": "다른 이름을 입력하거나, 기존 신청을 취소한 뒤 다시 신청해 주세요",
+          "state": "duplicate_name_error",
+          "action": null,
+          "condition": "중복 신청 오류가 표시된 동안 안내"
+        },
+        {
+          "type": "message",
+          "label": "비밀번호가 맞지 않습니다",
+          "state": "wrong_password_error",
+          "action": null,
+          "condition": "취소 비밀번호가 틀렸을 때 표시. 신청은 그대로 유지됨"
+        },
+        {
+          "type": "text",
+          "label": "비밀번호를 다시 입력해 주세요",
+          "state": "wrong_password_error",
+          "action": "비밀번호 입력란에서 다시 입력",
+          "condition": "비밀번호 오류가 표시된 동안 재입력 가능"
+        },
+        {
+          "type": "message",
+          "label": "자리가 다 차서 대기 N번으로 신청되었습니다 (N은 대기 순번)",
+          "state": "waitlisted_notice",
+          "action": null,
+          "condition": "신청이 대기로 저장되었을 때 순번과 함께 표시"
+        },
+        {
+          "type": "text",
+          "label": "원하지 않으면 명단의 취소 버튼으로 바로 취소할 수 있습니다",
+          "state": "waitlisted_notice",
+          "action": null,
+          "condition": "대기 등록 안내가 표시된 동안 안내"
+        }
+      ],
+      "states": [
+        "default",
+        "cancel_password_input",
+        "input_error",
+        "duplicate_name_error",
+        "wrong_password_error",
+        "waitlisted_notice"
+      ],
+      "next_screens": [
+        "SCR-001"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/huOnrgF3KI7szQho0NLKUY?node-id=1-3",
+        "node_id": "1:3"
+      }
+    },
+    {
+      "screen_id": "SCR-003",
+      "name": "행사 등록",
+      "related_features": [
+        "FEAT-001"
+      ],
+      "elements": [
+        {
+          "type": "text",
+          "label": "행사 등록 제목",
+          "state": null,
+          "action": null,
+          "condition": null
+        },
+        {
+          "type": "text_input",
+          "label": "행사 이름",
+          "state": null,
+          "action": null,
+          "condition": "필수 입력, 30자 이하"
+        },
+        {
+          "type": "date_input",
+          "label": "날짜",
+          "state": null,
+          "action": null,
+          "condition": "필수 입력, 오늘 이후 날짜만 등록 가능"
+        },
+        {
+          "type": "text_input",
+          "label": "장소",
+          "state": null,
+          "action": null,
+          "condition": "필수 입력, 30자 이하, 앞뒤 공백을 뺀 뒤 한 글자 이상"
+        },
+        {
+          "type": "number_input",
+          "label": "정원",
+          "state": null,
+          "action": null,
+          "condition": "필수 입력, 1~100 정수"
+        },
+        {
+          "type": "textarea",
+          "label": "설명 (선택)",
+          "state": null,
+          "action": null,
+          "condition": "선택 입력, 200자 이하"
+        },
+        {
+          "type": "button",
+          "label": "등록",
+          "state": null,
+          "action": "입력 내용을 검증한 뒤 행사를 등록하고 행사 목록 화면(SCR-001)으로 이동",
+          "condition": "주요 행동 버튼으로 강조 표시. 규칙에 맞지 않으면 등록하지 않음"
+        },
+        {
+          "type": "button",
+          "label": "취소",
+          "state": null,
+          "action": "행사 목록 화면(SCR-001)으로 이동",
+          "condition": "보조 행동 버튼"
+        },
+        {
+          "type": "message",
+          "label": "정원은 1명부터 100명까지 입력해 주세요",
+          "state": "capacity_error",
+          "action": null,
+          "condition": "정원 칸 아래에 표시. 이미 입력한 내용은 유지하고 잘못된 칸만 고치게 함"
+        },
+        {
+          "type": "message",
+          "label": "오늘 이후 날짜를 골라 주세요",
+          "state": "date_error",
+          "action": null,
+          "condition": "날짜 칸 아래에 표시. 이미 입력한 내용은 유지하고 잘못된 칸만 고치게 함"
+        },
+        {
+          "type": "message",
+          "label": "입력 오류 안내",
+          "state": "input_error",
+          "action": null,
+          "condition": "필수 항목이 비었거나 글자 수 규칙에 맞지 않을 때 해당 칸 아래에 표시. 이미 입력한 내용은 유지"
+        }
+      ],
+      "states": [
+        "default",
+        "capacity_error",
+        "date_error",
+        "input_error"
+      ],
+      "next_screens": [
+        "SCR-001"
+      ],
+      "design_ref": {
+        "figma_url": "https://www.figma.com/design/huOnrgF3KI7szQho0NLKUY?node-id=1-4",
+        "node_id": "1:4"
+      }
+    }
+  ]
+}
