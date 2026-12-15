@@ -1,67 +1,56 @@
 from tests.conftest import future
 
 
-def test_AC_002_01_list_events_ordered_by_date_with_confirmed_count(
-    client, create_event, register
-):
+def test_AC_002_01_list_events_ordered_by_nearest_date(client, create_event, register):
     d_far = future(20)
     d_near = future(2)
     d_mid = future(10)
 
-    far_ev = create_event(
-        name="가을 캠핑",
+    far_id = create_event(
+        name="연말 송년회",
         event_date=d_far,
-        location="한강 난지캠핑장",
+        location="대강당",
         capacity=10,
-    ).json()
-    near_ev = create_event(
-        name="보드게임 나이트",
+    ).json()["id"]
+    near_id = create_event(
+        name="보드게임 모임",
         event_date=d_near,
         location="본관 3층 라운지",
         capacity=2,
-    ).json()
-    mid_ev = create_event(
-        name="도예 원데이 클래스",
+    ).json()["id"]
+    mid_id = create_event(
+        name="리스 만들기",
         event_date=d_mid,
         location="별관 2층 공방",
         capacity=5,
-    ).json()
+    ).json()["id"]
 
-    assert register(near_ev["id"], "김하나", "1111").status_code == 201
-    assert register(near_ev["id"], "이두리", "2222").status_code == 201
-    assert register(near_ev["id"], "박세모", "3333").status_code == 201
-    assert register(mid_ev["id"], "최네모", "4444").status_code == 201
+    assert register(near_id, "김하나", "1111").status_code == 201
+    assert register(near_id, "이두리", "2222").status_code == 201
+    assert register(near_id, "박세모", "3333").status_code == 201
+    assert register(mid_id, "최네모", "4444").status_code == 201
 
-    resp = client.get("/api/events")
-    assert resp.status_code == 200
-    events = resp.json()["events"]
+    res = client.get("/api/events")
+    assert res.status_code == 200
+    events = res.json()["events"]
 
-    assert [e["id"] for e in events] == [near_ev["id"], mid_ev["id"], far_ev["id"]]
+    assert [e["id"] for e in events] == [near_id, mid_id, far_id]
+    assert [e["event_date"] for e in events] == [d_near, d_mid, d_far]
 
-    expected = [
-        {
-            "name": "보드게임 나이트",
-            "event_date": d_near,
-            "location": "본관 3층 라운지",
-            "capacity": 2,
-            "confirmed_count": 2,
-        },
-        {
-            "name": "도예 원데이 클래스",
-            "event_date": d_mid,
-            "location": "별관 2층 공방",
-            "capacity": 5,
-            "confirmed_count": 1,
-        },
-        {
-            "name": "가을 캠핑",
-            "event_date": d_far,
-            "location": "한강 난지캠핑장",
-            "capacity": 10,
-            "confirmed_count": 0,
-        },
-    ]
+    assert events[0]["name"] == "보드게임 모임"
+    assert events[0]["event_date"] == d_near
+    assert events[0]["location"] == "본관 3층 라운지"
+    assert events[0]["capacity"] == 2
+    assert events[0]["confirmed_count"] == 2
 
-    for item, exp in zip(events, expected):
-        for field, value in exp.items():
-            assert item[field] == value
+    assert events[1]["name"] == "리스 만들기"
+    assert events[1]["event_date"] == d_mid
+    assert events[1]["location"] == "별관 2층 공방"
+    assert events[1]["capacity"] == 5
+    assert events[1]["confirmed_count"] == 1
+
+    assert events[2]["name"] == "연말 송년회"
+    assert events[2]["event_date"] == d_far
+    assert events[2]["location"] == "대강당"
+    assert events[2]["capacity"] == 10
+    assert events[2]["confirmed_count"] == 0

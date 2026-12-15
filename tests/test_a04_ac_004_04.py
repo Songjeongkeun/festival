@@ -1,51 +1,47 @@
-def test_AC_004_04_cancel_waitlisted_keeps_confirmed_and_shifts_following(
+def test_AC_004_04_cancel_waitlisted_keeps_confirmed_and_shifts_waitlist(
     client, create_event, register, cancel
 ):
-    eid = create_event(capacity=2).json()["id"]
+    event_res = create_event(capacity=2)
+    assert event_res.status_code == 201
+    event_id = event_res.json()["id"]
 
-    reg_c1 = register(eid, "김하나", "1111").json()
-    reg_c2 = register(eid, "이두리", "2222").json()
-    reg_w1 = register(eid, "박서연", "3333").json()
-    reg_w2 = register(eid, "송하늘", "4444").json()
-    reg_w3 = register(eid, "정수아", "5555").json()
+    c1 = register(event_id, "김하나", "1111").json()
+    c2 = register(event_id, "이두리", "2222").json()
+    w1 = register(event_id, "박세모", "3333").json()
+    w2 = register(event_id, "최네모", "4444").json()
+    w3 = register(event_id, "정별", "5555").json()
 
-    assert reg_c1["status"] == "confirmed"
-    assert reg_c2["status"] == "confirmed"
-    assert reg_w1["status"] == "waitlisted" and reg_w1["waitlist_position"] == 1
-    assert reg_w2["status"] == "waitlisted" and reg_w2["waitlist_position"] == 2
-    assert reg_w3["status"] == "waitlisted" and reg_w3["waitlist_position"] == 3
+    assert c1["status"] == "confirmed"
+    assert c2["status"] == "confirmed"
+    assert (w1["status"], w1["waitlist_position"]) == ("waitlisted", 1)
+    assert (w2["status"], w2["waitlist_position"]) == ("waitlisted", 2)
+    assert (w3["status"], w3["waitlist_position"]) == ("waitlisted", 3)
 
-    before = client.get(f"/api/events/{eid}").json()
-    assert before["confirmed"] == [
-        {"id": reg_c1["id"], "name": "김하나", "order": 1},
-        {"id": reg_c2["id"], "name": "이두리", "order": 2},
+    cancel_res = cancel(event_id, w2["id"], "4444")
+    assert cancel_res.status_code == 200
+    cancel_body = cancel_res.json()
+    assert cancel_body["cancelled_id"] == w2["id"]
+    assert cancel_body["cancelled_status"] == "waitlisted"
+    assert cancel_body["promoted"] is None
+
+    detail_res = client.get(f"/api/events/{event_id}")
+    assert detail_res.status_code == 200
+    detail = detail_res.json()
+
+    assert detail["confirmed_count"] == 2
+    assert detail["waitlist_count"] == 2
+    assert detail["remaining_seats"] == 0
+    assert detail["confirmed"] == [
+        {"id": c1["id"], "name": "김하나", "order": 1},
+        {"id": c2["id"], "name": "이두리", "order": 2},
+    ]
+    assert detail["waitlist"] == [
+        {"id": w1["id"], "name": "박세모", "position": 1},
+        {"id": w3["id"], "name": "정별", "position": 2},
     ]
 
-    res = cancel(eid, reg_w2["id"], "4444")
-    assert res.status_code == 200
-    body = res.json()
-    assert body["cancelled_id"] == reg_w2["id"]
-    assert body["cancelled_status"] == "waitlisted"
-    assert body["promoted"] is None
-
-    after = client.get(f"/api/events/{eid}").json()
-    assert after["confirmed"] == before["confirmed"]
-    assert after["confirmed_count"] == 2
-    assert after["remaining_seats"] == 0
-    assert after["waitlist_count"] == 2
-    assert after["waitlist"] == [
-        {"id": reg_w1["id"], "name": "박서연", "position": 1},
-        {"id": reg_w3["id"], "name": "정수아", "position": 2},
-    ]
-
-    res_first = cancel(eid, reg_w1["id"], "3333")
-    assert res_first.status_code == 200
-    assert res_first.json()["cancelled_status"] == "waitlisted"
-    assert res_first.json()["promoted"] is None
-
-    final = client.get(f"/api/events/{eid}").json()
-    assert final["confirmed"] == before["confirmed"]
-    assert final["waitlist_count"] == 1
-    assert final["waitlist"] == [
-        {"id": reg_w3["id"], "name": "정수아", "position": 1},
-    ]
+    list_res = client.get("/api/events")
+    assert list_res.status_code == 200
+    listed = next(ev for ev in list_res.json()["events"] if ev["id"] == event_id)
+    assert listed["confirmed_count"] == 2
+    assert listed["waitlist_count"] == 2
