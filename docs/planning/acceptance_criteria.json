@@ -1,0 +1,130 @@
+{
+  "criteria": [
+    {
+      "id": "AC-001-01",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "행사 이름, 날짜, 장소, 정원을 입력해 등록하면 행사 목록에 나타난다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-02",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "정원이 1보다 작거나 100보다 크면 등록되지 않는다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-001-03",
+      "feature_id": "FEAT-001",
+      "kind": "정상",
+      "condition": "오늘보다 이전 날짜로는 등록되지 않는다.",
+      "source": "release_scope.features[0].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-01",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "행사 목록에 행사 이름, 날짜, 장소, 정원, 참가 확정 인원이 날짜가 가까운 행사부터 나타난다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-02",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "지난 날짜의 행사는 목록에 나타나지 않는다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-03",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "행사를 고르면 참가 확정자와 대기자가 따로 나뉘어 신청한 순서대로 나타난다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-002-04",
+      "feature_id": "FEAT-002",
+      "kind": "정상",
+      "condition": "등록된 행사가 없으면 \"예정된 행사가 없습니다\"라고 나타난다.",
+      "source": "release_scope.features[1].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-01",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "참가 확정 인원이 정원보다 적을 때 신청하면 '참가 확정'으로 등록된다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-02",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "참가 확정 인원이 정원과 같을 때 신청하면 '대기'로 등록되고 대기 순번이 나타난다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-003-03",
+      "feature_id": "FEAT-003",
+      "kind": "정상",
+      "condition": "같은 행사에 같은 이름으로 다시 신청하면 등록되지 않는다.",
+      "source": "release_scope.features[2].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-01",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "비밀번호가 맞으면 신청이 명단에서 사라진다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-02",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "비밀번호가 틀리면 신청이 그대로 남는다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-03",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "참가 확정자가 취소하면 대기 1번이 '참가 확정'으로 바뀌고, 남은 대기자의 순번이 하나씩 앞당겨진다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    },
+    {
+      "id": "AC-004-04",
+      "feature_id": "FEAT-004",
+      "kind": "정상",
+      "condition": "대기자가 취소하면 참가 확정 명단은 그대로이고, 뒤의 대기자 순번만 앞당겨진다.",
+      "source": "release_scope.features[3].done_criteria",
+      "origin": "명시",
+      "required": true
+    }
+  ]
+}
