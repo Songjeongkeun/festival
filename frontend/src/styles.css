@@ -1,0 +1,593 @@
+:root {
+  --bg: #f7f5f8;
+  --text: #1f1724;
+  --sub: #6a6072;
+  --primary: #6f2c8f;
+  --line: #ddd6e1;
+  --track: #efebf1;
+  --ok-bg: #ddf2e5;
+  --ok: #1d6b3f;
+  --warn-bg: #fdebcf;
+  --warn: #8a4b00;
+  --req: #b42318;
+  --date-bg: #f1e6f6;
+  --date-text: #561f70;
+  --shadow: 0 1px 3px 0 #1f17241f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+  font-size: 14px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+.page-narrow {
+  max-width: 576px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ---------- 공통 버튼·입력 ---------- */
+.btn {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-outline {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-small {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.input::placeholder {
+  color: var(--sub);
+}
+
+.textarea {
+  height: 96px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.req {
+  color: var(--req);
+  font-weight: 400;
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.field-error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--req);
+}
+
+.error-text {
+  color: var(--req);
+}
+
+.empty-text {
+  margin: 60px 0;
+  text-align: center;
+  color: var(--sub);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.badge-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.badge-none {
+  background: var(--track);
+  color: var(--sub);
+}
+
+.track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.fill {
+  height: 6px;
+  border-radius: 3px;
+}
+
+.fill-ok {
+  background: var(--ok);
+}
+
+.fill-full {
+  background: var(--warn);
+}
+
+/* ---------- SCR-001 행사 목록 ---------- */
+.list-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.page-title {
+  margin: 4px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.page-sub {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.btn-register {
+  width: 128px;
+  padding: 0;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-card {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 190px;
+  align-items: stretch;
+  min-height: 96px;
+  padding: 0 20px 0 0;
+  border: 0;
+  text-align: left;
+  color: var(--text);
+  width: 100%;
+}
+
+.event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--date-bg);
+  color: var(--date-text);
+  border-right: 1px solid var(--line);
+}
+
+.event-month {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.event-day {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.event-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  min-width: 0;
+}
+
+.event-name {
+  font-size: 17px;
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.event-meta {
+  font-size: 12px;
+  color: var(--sub);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.event-status {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.event-count {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.event-status .track {
+  width: 152px;
+}
+
+/* ---------- SCR-003 행사 등록 ---------- */
+.form-card {
+  padding: 32px 28px 28px;
+}
+
+.form-title {
+  margin: 0 0 24px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.field {
+  margin-bottom: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+.field-row {
+  display: flex;
+  gap: 14px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+.input-unit {
+  position: relative;
+}
+
+.input-unit .input {
+  padding-right: 36px;
+}
+
+.unit {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  color: var(--sub);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.form-actions .btn {
+  width: 84px;
+  padding: 0;
+}
+
+/* ---------- SCR-002 참가 현황 ---------- */
+.back-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+.info-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.info-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-title {
+  margin: 0 0 16px;
+  font-size: 26px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.info-meta {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.info-desc {
+  margin: 0;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.info-seats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.seats-label {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.seats-value {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.seats-full {
+  color: var(--warn);
+}
+
+.info-seats .track {
+  width: 140px;
+  margin-top: 8px;
+}
+
+.signup-card {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.signup-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.signup-fields .field {
+  margin-bottom: 0;
+}
+
+.signup-name {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.signup-pw {
+  flex: 0 0 120px;
+}
+
+.signup-btn {
+  width: 120px;
+  padding: 0;
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--warn-bg);
+}
+
+.notice-title {
+  margin: 0;
+  font-weight: 500;
+  color: var(--warn);
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.list-card {
+  padding: 20px;
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.list-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.reg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reg-item + .reg-item {
+  border-top: 1px solid var(--track);
+}
+
+.reg-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+}
+
+.reg-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.num-ok {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.num-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.reg-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cancel-box {
+  padding: 0 0 12px 40px;
+}
+
+.cancel-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.cancel-controls .input {
+  width: 140px;
+  height: 32px;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 24px 16px 40px;
+  }
+  .lists {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .info-card {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .info-seats {
+    width: 100%;
+    align-items: flex-start;
+  }
+  .info-seats .track {
+    width: 140px;
+  }
+  .signup-name {
+    flex: 1 1 100%;
+  }
+  .signup-pw {
+    flex: 1 1 120px;
+  }
+  .signup-btn {
+    flex: 0 0 120px;
+  }
+  .cancel-box {
+    padding-left: 0;
+  }
+  .cancel-controls .input {
+    flex: 1;
+    width: auto;
+  }
+  .event-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    padding-right: 0;
+  }
+  .event-status {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px 12px 16px;
+  }
+}
